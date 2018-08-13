@@ -1,4 +1,4 @@
-The PIC-SURE 2.0 project consists of the following modules:
+![](https://drive.google.com/file/d/1UmM-E39HLscMHCxGixsG7DxjRKMJnzwL/view?usp=sharing)The PIC-SURE 2.0 project consists of the following modules:
 
 * pic-sure-api-data
 
@@ -23,4 +23,4 @@ The PIC-SURE 2.0 project consists of the following modules:
 
 A call to PICSURE goes through the following sequence:
 
-![PICSURE-2.0 Diagram](https://drive.google.com/file/d/1UmM-E39HLscMHCxGixsG7DxjRKMJnzwL/view?usp=sharing)
+![PICSURE-2.0 Diagram](https://www.draw.io/?lightbox=1&highlight=0000ff&edit=_blank&layers=1&nav=1#G1fD7wJEbVj3GXreght0OO2THlOq66Fa5u)
