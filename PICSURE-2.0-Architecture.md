@@ -23,4 +23,4 @@
 
 A call to PICSURE goes through the following sequence:
 
-![PICSURE-2.0 Diagram](https://www.draw.io/?lightbox=1&highlight=0000ff&edit=_blank&layers=1&nav=1#G1fD7wJEbVj3GXreght0OO2THlOq66Fa5u)
+![PICSURE-2.0 Diagram](https://github.com/hms-dbmi/pic-sure/blob/2c6baff6addcfa59b5ba757574c711a7ef70189b/picsure2.jpeg)
