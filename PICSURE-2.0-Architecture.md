@@ -1,6 +1,6 @@
 ![](https://drive.google.com/file/d/1UmM-E39HLscMHCxGixsG7DxjRKMJnzwL/view?usp=sharing)The PIC-SURE 2.0 project consists of the following modules:
 
-* pic-sure-api-data
+* [pic-sure-api-data](https://github.com/hms-dbmi/pic-sure/wiki/pic-sure-api-data)
 
      This is where the models for the entities and repositories for those entities are defined.
 
