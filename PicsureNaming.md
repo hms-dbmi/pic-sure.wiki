@@ -10,7 +10,7 @@ Current roles for users of PICSURE-2.0:
 
 * ROLE_INTROSPECTION_USER
 
-      This is any user that is authorized to use PICSURE-2.0, as verified by the token introspection method.  Most users of PICSURE-2.0 will have this role.
+     This is any user that is authorized to use PICSURE-2.0, as verified by the token introspection method.  Most users of PICSURE-2.0 will have this role.
 
 * ROLE_RESEARCH
 
