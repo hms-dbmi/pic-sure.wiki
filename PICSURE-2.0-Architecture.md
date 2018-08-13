@@ -4,7 +4,7 @@
 
      This is where the models for the entities and repositories for those entities are defined.
 
-* pic-sure-api-war
+* [pic-sure-api-war](https://github.com/hms-dbmi/pic-sure/wiki/pic-sure-api-war)
     
     The PIC-SURE service endpoints are defined here.
     
