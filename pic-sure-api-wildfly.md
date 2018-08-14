@@ -1,0 +1,1 @@
+This runs a wildfly instance of PICSURE-2.0 for testing purposes.  UserTestInitializer and ResourceTestInitializer insert users and resources into the test database.
