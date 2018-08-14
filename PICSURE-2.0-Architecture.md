@@ -8,7 +8,7 @@
     
     The PIC-SURE service endpoints are defined here.
     
-* pic-sure-api-wildfly
+* [pic-sure-api-wildfly](https://github.com/hms-dbmi/pic-sure/wiki/pic-sure-api-wildfly)
 
      This is for testing and development purposes.
 
