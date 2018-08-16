@@ -12,7 +12,7 @@
 
      This is for testing and development purposes.
 
-* pic-sure-api-resources
+* [pic-sure-api-resources](https://github.com/hms-dbmi/pic-sure/wiki/pic-sure-api-resources)
 
      Each resource that PIC-SURE can access has a resource interface to transform the general query to the form the resource requires.
 
