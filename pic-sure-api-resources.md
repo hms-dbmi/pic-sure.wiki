@@ -5,3 +5,12 @@ This class is called by the Picsure services.  It is an intermediary between the
 
 #### IResourceRS
 Any Resource Service that is to be used by Picsure needs to implement the IResourceRS interface.  
+
+## Implementing a ResourceRS
+Each ResourceRS should take in request that provide resource credentials, a URL of the resource, and any necessary data to pass to the request.  The targetURL is the base URL of the resource.  Each ResourceRS method should:
+* add its corresponding path to the targetURL
+* extract the credentials for the resource (if needed) and add them to the request
+* modify the request data to the format expected by the resource
+* interpret the response received from the resource and 
+  - map the status of the response (if applicable) to a `PicSureStatus`
+  - format the response to the expected PICSURE-2.0 response object
