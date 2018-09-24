@@ -16,7 +16,7 @@
 
      Each resource that PIC-SURE can access has a resource interface to transform the general query to the form the resource requires.
 
-* pic-sure-util
+* [pic-sure-util](https://github.com/hms-dbmi/pic-sure/wiki/pic-sure-util)
 
      Utility classes.
 
