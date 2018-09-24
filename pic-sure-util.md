@@ -1,0 +1,11 @@
+This module contains utility classes to be used throughout the project.
+
+* Exceptions and Exception Mappers
+
+* Responses
+
+* HttpClientUtil
+
+* Enums
+  - [PicsureNaming](https://github.com/hms-dbmi/pic-sure/wiki/PicsureNaming)
+  - PicSureStatus
