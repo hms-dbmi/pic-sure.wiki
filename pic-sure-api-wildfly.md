@@ -3,5 +3,5 @@ This runs a wildfly instance of PICSURE-2.0 for testing purposes.  UserTestIniti
 ### Writing an Integration Test
 When possible, integration tests should not call the actual resource, as this will require the publishing of tokens to github.  Instead, the tests should mock the resource responses as closely as possible.
 
-####The `BaseIT` class
+#### The `BaseIT` class
 This class hold fields and methods used in multiple integration tests.
