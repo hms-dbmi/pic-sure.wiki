@@ -1,0 +1,1 @@
+When possible, exceptions thrown should use one of the custom exceptions.  This will make the messages easier to read for the user.  Messages that are frequently used throughout the project should be added as static Strings to the appropriate exception class.  
