@@ -1,4 +1,4 @@
-Picsure endpoints take in a `resourceCredentials` map or a `QueryRequest` object, which contains a `resourceCredentials` map.  
+Picsure endpoints take in a `QueryRequest` object, which contains a `resourceCredentials` map.  
 
 The `resourceCredentials` is simply a map of strings to strings.  Requests made to resources through Picsure must be accompanied by a token for that resource.  ResourceRSs will define the key they expect to find in the `resourceCredentials` map.  This should be identified in the description of the Resource to assist the user.
 
