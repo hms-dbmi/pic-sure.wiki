@@ -13,3 +13,4 @@
   * [pic sure util](https://github.com/hms-dbmi/pic-sure/wiki/pic-sure-util)
   * [PicsureNaming](https://github.com/hms-dbmi/pic-sure/wiki/PicsureNaming)
   * [PicsureRS](https://github.com/hms-dbmi/pic-sure/wiki/PicsureRS)
+* [Token Instrospection](https://github.com/hms-dbmi/pic-sure/wiki/Token-Introspection)
