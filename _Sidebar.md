@@ -2,6 +2,7 @@
 * [PICSURE 2.0 Installation](https://github.com/hms-dbmi/pic-sure/wiki/PICSURE-2.0-Installation)
 * [Using PICSURE 2.0](https://github.com/hms-dbmi/pic-sure/wiki/Using-PICSURE-2.0)
   * [Getting an authorization token](https://github.com/hms-dbmi/pic-sure/wiki/Getting-an-authorization-token)
+* [Implementing a ResourceRS](https://github.com/hms-dbmi/pic-sure/wiki/Implementing-a-ResourceRS)
 * [PICSURE 2.0 Architecture](https://github.com/hms-dbmi/pic-sure/wiki/PICSURE-2.0-Architecture)
   * [Exceptions and Exception Mappers](https://github.com/hms-dbmi/pic-sure/wiki/Exceptions-and-Exception-Mappers)
   * [HttpClientUtil](https://github.com/hms-dbmi/pic-sure/wiki/HttpClientUtil)
