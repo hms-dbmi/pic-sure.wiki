@@ -11,7 +11,7 @@ PICSURE-2.0 defines the following endpoints:
 * POST /query/{resourceQueryId}/result
 * POST /query/sync
 
-Developers can explore the structure and expectations of the code starting at [PICSURE-2.0-Architecture](https://github.com/hms-dbmi/pic-sure/wiki/PICSURE-2.0-Architecture)
+Developers can explore the structure of the code starting at [PICSURE-2.0-Architecture](https://github.com/hms-dbmi/pic-sure/wiki/PICSURE-2.0-Architecture) and guidelines for implementing a ResourceRS at [Implementing a ResourceRS](https://github.com/hms-dbmi/pic-sure/wiki/Implementing-a-ResourceRS)
 
 System Administrators can learn how to install PICSURE-2.0 starting at [PICSURE-2.0 Installation](https://github.com/hms-dbmi/pic-sure/wiki/PICSURE-2.0-Installation)
 
