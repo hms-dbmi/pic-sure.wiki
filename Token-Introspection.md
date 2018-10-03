@@ -1,1 +1,1 @@
-PICSURE-2.0 offers a Token Introspection endpoint.
+PICSURE-2.0 offers a Token Introspection endpoint that follows the [RFC 7662 standard](https://tools.ietf.org/html/rfc7662)
