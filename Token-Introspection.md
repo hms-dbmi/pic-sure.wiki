@@ -1,0 +1,1 @@
+PICSURE-2.0 offers a Token Introspection endpoint.
