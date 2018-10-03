@@ -4,3 +4,10 @@ All requests are POSTs that take in a [`QueryRequest`](https://github.com/hms-db
 
 If your resource has no equivalent for a particular method, please throw an `UnsupportedOperationException`.
 
+`/info`
+`/search`
+`/query`
+`/query/{queryId}/status`
+`/query/{queryId}/result`
+`/query/sync`
+
