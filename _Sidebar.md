@@ -4,7 +4,6 @@
   * [Getting an authorization token](https://github.com/hms-dbmi/pic-sure/wiki/Getting-an-authorization-token)
 * [Implementing a ResourceRS](https://github.com/hms-dbmi/pic-sure/wiki/Implementing-a-ResourceRS)
 * [PICSURE 2.0 Architecture](https://github.com/hms-dbmi/pic-sure/wiki/PICSURE-2.0-Architecture)
-  * [Exceptions and Exception Mappers](https://github.com/hms-dbmi/pic-sure/wiki/Exceptions-and-Exception-Mappers)
   * [HttpClientUtil](https://github.com/hms-dbmi/pic-sure/wiki/HttpClientUtil)
   * [pic sure api data](https://github.com/hms-dbmi/pic-sure/wiki/pic-sure-api-data)
   * [pic sure api resources](https://github.com/hms-dbmi/pic-sure/wiki/pic-sure-api-resources)
