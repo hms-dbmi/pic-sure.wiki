@@ -58,3 +58,6 @@ When throwing an error, if possible, please use one of PICSURE-2.0's errors loca
 * `ResourceInterfaceException` should be thrown when there is a problem with the resource
  
 If your resource has no equivalent for a particular method, please throw an `UnsupportedOperationException`.
+
+### Utility methods
+There are various utility methods in [HttpClientUtil](https://github.com/hms-dbmi/pic-sure/wiki/HttpClientUtil)
