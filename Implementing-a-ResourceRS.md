@@ -2,13 +2,14 @@ Each type of resource needs its own ResourceRS.  These must implement [`IResourc
 
 All requests are POSTs that take in a [`QueryRequest`](https://github.com/hms-dbmi/pic-sure/blob/master/pic-sure-resources/pic-sure-resource-api/src/main/java/edu/harvard/dbmi/avillach/domain/QueryRequest.java) object.
 
-If your resource has no equivalent for a particular method, please throw an `UnsupportedOperationException`.
-
 ### README
 Please include a README with a ResourceRS that includes:
 * Keys in the `resourceCredentials` map
 * path to the ResourceRS
 * example queries
+
+### Creating a new ResourceRS
+New ResourceRSs should be included as a separate module under the [`pic-sure-resources`](https://github.com/hms-dbmi/pic-sure/tree/master/pic-sure-resources) module.  ResourceRSs should have a unique `@Path` for PICSURE-2.0 to direct resource calls to.
 
 #### Calling Your Resource
 Each `QueryRequest` has a `targetURL` that should point to an instance of your resource.  This will have been configured on the PICSURE-2.0.  Use this as the baseURL and add the necessary path following it to reach a particular endpoint.
@@ -38,3 +39,22 @@ This endpoint returns the response from the resource as-is.
 
 #### `/query/sync`
 This endpoint is for synchronous queries which immediately return a result.  It returns the response as-is.
+
+## Throwing Errors
+When throwing an error, if possible, please use one of PICSURE-2.0's errors located in the [`pic-sure-util`](https://github.com/hms-dbmi/pic-sure/tree/master/pic-sure-util/src/main/java/edu/harvard/dbmi/avillach/util/exception) module.  This will ensure that the error message is correctly passed to the user.  Common error messages are included as static Strings in the relevant Exception class.  
+* `ApplicationException` should be thrown whenever the error is with the code or configuration.  Some possible cases include:
+  - `MISSING_TARGET_URL` : The targetURL should have been added to the request by the service layer
+  - `MISSING_RESOURCE_PATH` : The resourceRS path should also have been added by the service layer
+  - `MISSING_RESOURCE` : A query stored in the database should have its corresponding resource included
+* `NotAuthorizedException` should be thrown whenever there is a problem with credentials, i.e. the resource throws a `401`.  
+  - `MISSING_CREDENTIALS` : use when the credentials have not been included (or perhaps have been mislabeled in the `resourceCredentials` map)
+* `ProtocolException` should be thrown when there is a problem with the request submitted.
+  - `MISSING_RESOURCE_ID` : Requests should have a value in the `resourceUUID` field
+  - `RESOURCE_NOT_FOUND` : The submitted `resourceUUID` does not match any installed resource
+  - `MISSING_DATA` : Some part or all of the data required for this request is missing
+  - `MISSING_QUERY_ID` : The query id for a query/status or query/result request is missing
+  - `QUERY_NOT_FOUND` : The submitted query id does not match any in the database
+  - `INCORRECTLY_FORMATTED_REQUEST` : The query request submitted is not in the expected format
+* `ResourceInterfaceException` should be thrown when there is a problem with the resource
+ 
+If your resource has no equivalent for a particular method, please throw an `UnsupportedOperationException`.
