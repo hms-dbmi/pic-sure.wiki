@@ -22,7 +22,7 @@ Each resource needs to include the following data:
 This can be done using the endpoint `{PICSURE_URL}/resource`.  For example, to install an IRCT instance that refers to nhanes.hms.harvard.edu, send a POST with the following body:
 ```
 [
-{
+       {
 		"name":"IRCT Resource RS",
 		"description":IRCT Resource RS.  For resourceCredentials, please include a token with key 'IRCT_BEARER_TOKEN'",
 		"resourceRSPath":"{PICSURE_URL}/v1.4",		
