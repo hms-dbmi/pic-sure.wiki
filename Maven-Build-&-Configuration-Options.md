@@ -37,7 +37,7 @@ Maven has been configured to allow selection of which resources to build:
 
 |Command| Description |
 |:----:|----|
-|<samp>-DskipTests</samp>|Causes Maven to skip the unit tests within the Surefire plugin|
+|<samp><nobr>-DskipTests</nobr></samp>|Causes Maven to skip the unit tests within the Surefire plugin|
 |<samp>-DdebugIT</samp>|Causes Maven build to wait for a remote debugger to attach during the integration tests process|
 
 The code that waits for the debugger to connect during integration testing this is located [here](https://github.com/hms-dbmi/pic-sure/blob/picsure-352/pic-sure-api-wildfly/pom.xml#L390-L430).
