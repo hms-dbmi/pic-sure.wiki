@@ -4,27 +4,27 @@
 
 The following modules are part of the larger PIC-SURE API Maven build:
 
-- **`/pic-sure-api-data`**
+- **<samp>/pic-sure-api-data</samp>**
 
    This module contains everything related to database configuration and setup
 
-- **`/pic-sure-api-war`**
+- **<samp>/pic-sure-api-war</samp>**
 
    This module contains the code that implements the actual PIC-SURE framework
 
-- **`/pic-sure-api-wildfly`**
+- **<samp>/pic-sure-api-wildfly</samp>**
 
    This module is used to stand up a preconfigured wildfly instance. It is used for integration testing.
 
-- **`/pic-sure-initializer`**
+- **<samp>/pic-sure-initializer</samp>**
 
    This module does... ?
 
-- **`/pic-sure-resources`**
+- **<samp>/pic-sure-resources</samp>**
 
    This module contains several subprojects that are resources that are exposed by the PIC-SURE framework
 
-- **`/pic-sure-util`**
+- **<samp>/pic-sure-util</samp>**
 
    This module contains the utility functions that are used in various parts of the PIC-SURE framework and its associated resources.
 
@@ -37,8 +37,8 @@ Maven has been configured to allow selection of which resources to build:
 
 |Command| Description |
 |:----:|----|
-|<tt>-DskipTests</tt>|Causes Maven to skip the unit tests within the Surefire plugin|
-|<tt>-DdebugIT</tt>|Causes Maven build to wait for a remote debugger to attach during the integration tests process|
+|<samp>-DskipTests</samp>|Causes Maven to skip the unit tests within the Surefire plugin|
+|<samp>-DdebugIT</samp>|Causes Maven build to wait for a remote debugger to attach during the integration tests process|
 
 The code that waits for the debugger to connect during integration testing this is located [here](https://github.com/hms-dbmi/pic-sure/blob/picsure-352/pic-sure-api-wildfly/pom.xml#L390-L430).
 
@@ -49,11 +49,11 @@ Maven build processes has been built in a modular way to allowing inclusion/excl
 
 | Profile Name | Resource Module | Build Property |
 |:------------:|:------------:|------------|
-|`with-aggregate-resource`|`pic-sure-aggregate-resource`|`project.build.withresource.aggregate`|
-|`with-ga4gh-resource`|`pic-sure-ga4gh-dos`|`project.build.withresource.ga4gh`|
-|`with-gnome-count-resource`|`pic-sure-gnome-i2b2-count-resource`|`project.build.withresource.gnomei2b2`|
-|`with-hsapi-resource`|`pic-sure-hsapi-resource`|`project.build.withresource.hsapi`|
-|`with-irct-resource`|`pic-sure-irct-resource`|`project.build.withresource.irct`|
+|<samp>with-aggregate-resource</samp>|<samp>pic-sure-aggregate-resource</samp>|<samp>project.build.withresource.aggregate</samp>|
+|<samp>with-ga4gh-resource</samp>|<samp>pic-sure-ga4gh-dos</samp>|<samp>project.build.withresource.ga4gh</samp>|
+|<samp>with-gnome-count-resource</samp>|<samp>pic-sure-gnome-i2b2-count-resource</samp>|<samp>project.build.withresource.gnomei2b2</samp>|
+|<samp>with-hsapi-resource</samp>|<samp>pic-sure-hsapi-resource</samp>|<samp>project.build.withresource.hsapi</samp>|
+|<samp>with-irct-resource</samp>|<samp>pic-sure-irct-resource</samp>|<samp>project.build.withresource.irct</samp>|
 
 To remove a resource type from the build process specify its profile name on the command line like shown below.  This will deactivate the maven profile and will not include specified resource module during building or testing: 
 
