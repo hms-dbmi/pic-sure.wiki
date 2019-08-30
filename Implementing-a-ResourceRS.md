@@ -83,7 +83,7 @@ This is what PIC-SURE requires clients to include in a query:
 }
 ```
 
-If your resource has specific authentication requirements it optionally also supports a resourceCredentials element:
+The PIC-SURE API relies on the PIC-SURE Auth Micro-App for authentication and authorization as well as auditing. If your resource has specific authentication requirements it optionally also supports a resourceCredentials element:
 
 ```
 {
