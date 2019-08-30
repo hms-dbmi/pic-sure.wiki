@@ -78,10 +78,12 @@ Either way, PIC-SURE does not specify how you structure your queries or how you 
 
 This is what PIC-SURE requires clients to include in a query:
 
+```
 {
   "resourceUUID": "<the resource UUID as registered in the PIC-SURE instance being queried>",
   "query": <any valid JSON element>
 }
+```
 
 If your resource has specific authentication requirements it optionally also supports a resourceCredentials element:
 
@@ -97,6 +99,7 @@ The resourceCredentials are excluded from auditing and assertions about them can
 
 Below there is an example query from a PIC-SURE HPDS environment. Note that everything inside the query element is specific to the PIC-SURE HPDS resource, not the PIC-SURE API itself. PIC-SURE API does audit the entire query except any resourceCredentials entries.
 
+```
 {
   "resourceUUID": "66343762-6666-6637-3532-346531316539",
   "query": {
@@ -132,6 +135,7 @@ Below there is an example query from a PIC-SURE HPDS environment. Note that ever
     "expectedResultType": "COUNT"
   }
 }
+```
 
 This query is not an example of how you should structure queries for other resources, it is just to illustrate the flexibility that is provided through PIC-SURE. 
 
