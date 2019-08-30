@@ -61,3 +61,78 @@ If your resource has no equivalent for a particular method, please throw an `Uns
 
 ### Utility methods
 There are various utility methods in [HttpClientUtil](https://github.com/hms-dbmi/pic-sure/wiki/HttpClientUtil)
+
+### Advice for implementers
+
+There are two common strategies for PIC-SURE Resource implementation, resources that are created from scratch to be PIC-SURE Resources(native) and those that are shimmed to be PIC-SURE compatible(shimmed).
+
+The only requirement to be PIC-SURE compatible is that an API has some subset of the operations defined by the https://github.com/hms-dbmi/pic-sure/blob/master/pic-sure-resources/pic-sure-resource-api/src/main/java/edu/harvard/dbmi/avillach/service/IResourceRS.java interface. Keep in mind that we encourage you using whatever language or toolset you prefer to implement your PIC-SURE resource and to manage its source code separately from the central PIC-SURE repository. This prevents us from becoming your bottleneck for releases and promotes innovation.
+
+Also please read the documentation for implementing resources https://github.com/hms-dbmi/pic-sure/wiki/Implementing-a-ResourceRS 
+
+If you decide you are creating a PIC-SURE shimmed resource, the best strategy is to create an API that maps the operations defined in the ResourceRS to the operations supported by your backing resource. How you do this depends on your backing resource and how it behaves. You should design it from the perspective of the existing resource and consider how the functionality it provides can be exposed through the operations of the ResourceRS.
+
+If you decide you are creating a PIC-SURE native resource, you should start with the operations of the ResourceRS and project your use-cases onto them. 
+
+Either way, PIC-SURE does not specify how you structure your queries or how you respond to them. It only requires some ceremonial wrapping of JSON around your queries for compatibility.
+
+This is what PIC-SURE requires clients to include in a query:
+
+{
+  "resourceUUID": "<the resource UUID as registered in the PIC-SURE instance being queried>",
+  "query": <any valid JSON element>
+}
+
+If your resource has specific authentication requirements it optionally also supports a resourceCredentials element:
+
+{
+  "resourceUUID": "<the resource UUID as registered in the PIC-SURE instance being queried>",
+  "query": <any valid JSON element>,
+  "resourceCredentials":<a single level hash of string to string mappings>
+}
+
+The resourceCredentials are excluded from auditing and assertions about them cannot be made in the PIC-SURE Auth Micro-app's rules based authorization. They are supported for resources that do not delegate authX to the PIC-SURE ecosystem.
+
+Below there is an example query from a PIC-SURE HPDS environment. Note that everything inside the query element is specific to the PIC-SURE HPDS resource, not the PIC-SURE API itself. PIC-SURE API does audit the entire query except any resourceCredentials entries.
+
+{
+  "resourceUUID": "66343762-6666-6637-3532-346531316539",
+  "query": {
+    "categoryFilters": {
+      "\\Diagnosis\\ICD-10-CM Diagnoses (2015) with ICD9\\Diseases of the respiratory system (J00-J99)\\Chronic lower respiratory diseases (J40-J47)\\Asthma\\Other and unspecified asthma\\Other asthma\\Exercise induced bronchospasm\\": [
+        "Billing Diagnosis", "Final"
+      ]
+    },
+    "numericFilters": {
+      "\\Demographics\\Age\\": {
+        "min": "10",
+        "max": "15"
+      }
+    },
+    "requiredFields": [
+      "\\Bio Specimens\\NucleicAcid\\"
+    ],
+    "variantInfoFilters": [
+      {
+        "categoryVariantInfoFilters": {
+          "Consequence": [
+            "inframe_insertion"
+          ]
+        },
+        "numericVariantInfoFilters": {
+          "AF": {
+            "min": ".95",
+            "max": "1"
+          }
+        }
+      }
+    ],
+    "expectedResultType": "COUNT"
+  }
+}
+
+This query is not an example of how you should structure queries for other resources, it is just to illustrate the flexibility that is provided through PIC-SURE. 
+
+When considering the use-cases of your resource, it is important to consider scalability implications of the semantics of each of the ResourceRS specified endpoints. A /search call is synchronous, as is a /query/sync call. If you are making lots of calls across other resources or if your query processing time may exceed the timeout of intermediate proxies, you might want to implement your search instead using a /query endpoint because this is asynchronous. 
+
+A client would recieve the QueryStatus object back from the /query endpoint and poll the /query/<picsureQueryId>/status endpoint, which would result in calls to your resource at the /query/<resourceQueryId>/status endpoint. Once your resource returned a QueryStatus with a PicSureStatus of AVAILABLE, the client would retrieve the results from /query/<picsureQueryId>/result which would stream the response from your ResourceRS /query/<resourceQueryId>/result, so if you have large responses you might want to consider returning a link to S3 for instance to avoid streaming all that data through PIC-SURE itself.
