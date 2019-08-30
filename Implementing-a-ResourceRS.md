@@ -89,7 +89,8 @@ If your resource has specific authentication requirements it optionally also sup
   "resourceUUID": "<the resource UUID as registered in the PIC-SURE instance being queried>",
   "query": <any valid JSON element>,
   "resourceCredentials":<a single level hash of string to string mappings>
-}```
+}
+```
 
 The resourceCredentials are excluded from auditing and assertions about them cannot be made in the PIC-SURE Auth Micro-app's rules based authorization. They are supported for resources that do not delegate authX to the PIC-SURE ecosystem.
 
