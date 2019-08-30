@@ -85,7 +85,8 @@ This is what PIC-SURE requires clients to include in a query:
 
 If your resource has specific authentication requirements it optionally also supports a resourceCredentials element:
 
-```{
+```
+{
   "resourceUUID": "<the resource UUID as registered in the PIC-SURE instance being queried>",
   "query": <any valid JSON element>,
   "resourceCredentials":<a single level hash of string to string mappings>
