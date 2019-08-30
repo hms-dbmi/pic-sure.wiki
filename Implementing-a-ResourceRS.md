@@ -78,58 +78,58 @@ Either way, PIC-SURE does not specify how you structure your queries or how you 
 
 This is what PIC-SURE requires clients to include in a query:
 
-{
-  "resourceUUID": "<the resource UUID as registered in the PIC-SURE instance being queried>",
-  "query": <any valid JSON element>
-}
+`{`
+  `"resourceUUID": "<the resource UUID as registered in the PIC-SURE instance being queried>",`
+  `"query": <any valid JSON element>`
+`}`
 
 If your resource has specific authentication requirements it optionally also supports a resourceCredentials element:
 
-{
-  "resourceUUID": "<the resource UUID as registered in the PIC-SURE instance being queried>",
-  "query": <any valid JSON element>,
-  "resourceCredentials":<a single level hash of string to string mappings>
-}
+`{`
+  `"resourceUUID": "<the resource UUID as registered in the PIC-SURE instance being queried>",`
+  `"query": <any valid JSON element>,`
+  `"resourceCredentials":<a single level hash of string to string mappings>`
+`}`
 
 The resourceCredentials are excluded from auditing and assertions about them cannot be made in the PIC-SURE Auth Micro-app's rules based authorization. They are supported for resources that do not delegate authX to the PIC-SURE ecosystem.
 
 Below there is an example query from a PIC-SURE HPDS environment. Note that everything inside the query element is specific to the PIC-SURE HPDS resource, not the PIC-SURE API itself. PIC-SURE API does audit the entire query except any resourceCredentials entries.
 
-{
-  "resourceUUID": "66343762-6666-6637-3532-346531316539",
-  "query": {
-    "categoryFilters": {
-      "\\Diagnosis\\ICD-10-CM Diagnoses (2015) with ICD9\\Diseases of the respiratory system (J00-J99)\\Chronic lower respiratory diseases (J40-J47)\\Asthma\\Other and unspecified asthma\\Other asthma\\Exercise induced bronchospasm\\": [
-        "Billing Diagnosis", "Final"
-      ]
-    },
-    "numericFilters": {
-      "\\Demographics\\Age\\": {
-        "min": "10",
-        "max": "15"
-      }
-    },
-    "requiredFields": [
-      "\\Bio Specimens\\NucleicAcid\\"
-    ],
-    "variantInfoFilters": [
-      {
-        "categoryVariantInfoFilters": {
-          "Consequence": [
-            "inframe_insertion"
-          ]
-        },
-        "numericVariantInfoFilters": {
-          "AF": {
-            "min": ".95",
-            "max": "1"
-          }
-        }
-      }
-    ],
-    "expectedResultType": "COUNT"
-  }
-}
+`{`
+  `"resourceUUID": "66343762-6666-6637-3532-346531316539",`
+  `"query": {`
+    `"categoryFilters": {`
+      `"\\Diagnosis\\ICD-10-CM Diagnoses (2015) with ICD9\\Diseases of the respiratory system (J00-J99)\\Chronic lower respiratory diseases (J40-J47)\\Asthma\\Other and unspecified asthma\\Other asthma\\Exercise induced bronchospasm\\": [`
+        `"Billing Diagnosis", "Final"`
+      `]`
+    `},`
+    `"numericFilters": {`
+      `"\\Demographics\\Age\\": {`
+        `"min": "10",`
+        `"max": "15"`
+      `}`
+    `},`
+    `"requiredFields": [`
+      `"\\Bio Specimens\\NucleicAcid\\"`
+    `],`
+    `"variantInfoFilters": [`
+      `{`
+        `"categoryVariantInfoFilters": {`
+          `"Consequence": [`
+            `"inframe_insertion"`
+          `]`
+        `},`
+        `"numericVariantInfoFilters": {`
+          `"AF": {`
+            `"min": ".95",`
+            `"max": "1"`
+          `}`
+        `}`
+      `}`
+    `],`
+    `"expectedResultType": "COUNT"`
+  `}`
+`}`
 
 This query is not an example of how you should structure queries for other resources, it is just to illustrate the flexibility that is provided through PIC-SURE. 
 
